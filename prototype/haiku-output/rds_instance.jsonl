@@ -1,0 +1,33 @@
+{"kind":"waiter","func":"waitDBInstanceAvailable","line":3103,"pending":"[]string{instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringIAMDatabaseAuth, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusMaintenance, instanceStatusModifying, instanceStatusMovingToVPC, instanceStatusRebooting, instanceStatusRenaming, instanceStatusResettingMasterCredentials, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageConfigUpgrade, instanceStatusStorageFull, instanceStatusStorageInitialization, instanceStatusUpgrading}","target":"[]string{instanceStatusAvailable, instanceStatusStorageOptimization}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"waiter","func":"waitDBInstanceStopped","line":3139,"pending":"[]string{instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringIAMDatabaseAuth, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusMaintenance, instanceStatusModifying, instanceStatusMovingToVPC, instanceStatusRebooting, instanceStatusRenaming, instanceStatusResettingMasterCredentials, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageFull, instanceStatusUpgrading}","target":"[]string{instanceStatusStopped}","timeout":"timeout","delay":"10 * time.Second","mintimeout":"3 * time.Second"}
+{"kind":"waiter","func":"waitDBInstanceDeleted","line":3184,"pending":"[]string{instanceStatusAvailable, instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusDeletePreCheck, instanceStatusDeleting, instanceStatusIncompatibleParameters, instanceStatusIncompatibleRestore, instanceStatusModifying, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageFull, instanceStatusStorageOptimization}","target":"[]string{}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"waiter","func":"waitBlueGreenDeploymentAvailable","line":3297,"pending":"[]string{\"PROVISIONING\"}","target":"[]string{\"AVAILABLE\"}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"waiter","func":"waitBlueGreenDeploymentSwitchoverCompleted","line":3323,"pending":"[]string{\"AVAILABLE\", \"SWITCHOVER_IN_PROGRESS\"}","target":"[]string{\"SWITCHOVER_COMPLETED\"}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"waiter","func":"waitBlueGreenDeploymentDeleted","line":3353,"pending":"[]string{\"PROVISIONING\", \"AVAILABLE\", \"SWITCHOVER_IN_PROGRESS\", \"SWITCHOVER_COMPLETED\", \"INVALID_CONFIGURATION\", \"SWITCHOVER_FAILED\", \"DELETING\"}","target":"[]string{}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"retry","func":"resourceInstanceCreate","line":1220,"call":"tfresource.RetryWhen","codes":["errCodeInvalidParameterValue: ENHANCED_MONITORING","errCodeInvalidParameterValue: S3_SNAPSHOT_INGESTION","errCodeInvalidParameterValue: S3 bucket cannot be found","errCodeInvalidParameterValue: Files from the specified Amazon S3 bucket cannot be downloaded"]}
+{"kind":"retry","func":"resourceInstanceCreate","line":1475,"call":"tfresource.RetryWhen","codes":["errCodeValidationError: RDS couldn't fetch the role from instance profile"]}
+{"kind":"retry","func":"resourceInstanceCreate","line":1691,"call":"tfresource.RetryWhen","codes":["errCodeValidationError: RDS couldn't fetch the role from instance profile"]}
+{"kind":"retry","func":"resourceInstanceCreate","line":1915,"call":"tfresource.RetryWhen","codes":["errCodeInvalidParameterValue: ENHANCED_MONITORING","errCodeValidationError: RDS couldn't fetch the role from instance profile"]}
+{"kind":"retry","func":"resourceInstanceUpdate","line":2390,"call":"tfresource.RetryWhen","codes":["errCodeInvalidParameterValue: IAM role ARN value is invalid or does not include the required permissions","errCodeInvalidParameterCombination: disable deletion pro"]}
+{"kind":"retry","func":"resourceInstanceDelete","line":2514,"call":"tfresource.RetryWhen","codes":["errCodeInvalidParameterValue: IAM role ARN value is invalid or","errs.IsAErrorMessageContains[*types.InvalidDBInstanceStateFault]: your request later"]}
+{"kind":"retry","func":"dbInstanceCreateReadReplica","line":2584,"call":"tfresource.RetryWhenAWSErrMessageContains","codes":["errCodeInvalidParameterValue: ENHANCED_MONITORING"]}
+{"kind":"retry","func":"dbInstanceModify","line":2862,"call":"tfresource.RetryWhen","codes":["errCodeInvalidParameterValue: IAM role ARN value is invalid or does not include the required permissions","errCodeInvalidParameterCombination: previous storage change is being optimized","errs.IsA[*types.InvalidDBClusterStateFault]"]}
+{"kind":"retry","func":"dbInstanceConvertToMultiTenant","line":2896,"call":"tfresource.RetryWhenIsA","codes":["*types.InvalidDBInstanceStateFault"]}
+{"kind":"force_new","attr":"names.AttrAvailabilityZone","line":154}
+{"kind":"force_new","attr":"backup_target","line":166}
+{"kind":"force_new","attr":"character_set_name","line":200}
+{"kind":"force_new","attr":"custom_iam_instance_profile","line":217}
+{"kind":"force_new","attr":"db_name","line":234}
+{"kind":"force_new","attr":"names.AttrEngine","line":313}
+{"kind":"force_new","attr":"names.AttrKMSKeyID","line":379}
+{"kind":"force_new","attr":"nchar_character_set_name","line":491}
+{"kind":"force_new","attr":"restore_to_point_in_time","line":591}
+{"kind":"force_new","attr":"names.AttrBucketName","line":640}
+{"kind":"force_new","attr":"names.AttrBucketPrefix","line":645}
+{"kind":"force_new","attr":"ingestion_role","line":650}
+{"kind":"force_new","attr":"source_engine","line":655}
+{"kind":"force_new","attr":"source_engine_version","line":660}
+{"kind":"force_new","attr":"snapshot_identifier","line":674}
+{"kind":"force_new","attr":"names.AttrStorageEncrypted","line":683}
+{"kind":"force_new","attr":"timezone","line":701}
+{"kind":"force_new","attr":"names.AttrUsername","line":723}

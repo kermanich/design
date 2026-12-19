@@ -1,0 +1,18 @@
+[package]
+name = "proto"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+description = "Throwaway prototype. Nothing here is meant to be reused."
+
+[dependencies]
+fastrand = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serde_yaml_ng = "0.10"
+sha2 = "0.10"
+redb = "3"
+
+[profile.release]
+debug = 1

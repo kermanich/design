@@ -1,0 +1,10 @@
+{"kind":"waiter","func":"waitLoadBalancerActive","line":1227,"pending":"enum.Slice(awstypes.LoadBalancerStateEnumProvisioning, awstypes.LoadBalancerStateEnumFailed)","target":"enum.Slice(awstypes.LoadBalancerStateEnumActive)","timeout":"timeout","delay":"30 * time.Second","mintimeout":"10 * time.Second"}
+{"kind":"waiter","func":"waitCapacityReservationProvisioned","line":1313,"pending":"enum.Slice(awstypes.CapacityReservationStateEnumPending, awstypes.CapacityReservationStateEnumFailed, awstypes.CapacityReservationStateEnumRebalancing)","target":"enum.Slice(awstypes.CapacityReservationStateEnumProvisioned)","timeout":"timeout","delay":"30 * time.Second","mintimeout":"10 * time.Second"}
+{"kind":"retry","func":"waitForALBNetworkInterfacesToDetach","line":1256,"call":"tfresource.RetryUntilEqual","codes":[]}
+{"kind":"retry","func":"waitForALBNetworkInterfacesToDetach","line":1268,"call":"tfresource.RetryUntilNotFound","codes":[]}
+{"kind":"retry","func":"waitForNLBNetworkInterfacesToDetach","line":1300,"call":"tfresource.RetryUntilEqual","codes":[]}
+{"kind":"force_new","attr":"customer_owned_ipv4_pool","line":150}
+{"kind":"force_new","attr":"internal","line":269}
+{"kind":"force_new","attr":"load_balancer_type","line":294}
+{"kind":"force_new","attr":"names.AttrName","line":317}
+{"kind":"force_new","attr":"names.AttrNamePrefix","line":325}

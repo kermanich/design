@@ -1,0 +1,8 @@
+{"kind":"force_new","attr":"fifo_queue","line":71}
+{"kind":"force_new","attr":"names.AttrName","line":111}
+{"kind":"force_new","attr":"names.AttrNamePrefix","line":118}
+{"kind":"retry","func":"resourceQueueCreate","line":245,"call":"tfresource.RetryWhenAWSErrCodeEquals","codes":["errCodeQueueDeletedRecently"]}
+{"kind":"retry","func":"resourceQueueCreate","line":253,"call":"tfresource.RetryWhenAWSErrCodeEquals","codes":["errCodeQueueDeletedRecently"]}
+{"kind":"retry","func":"resourceQueueRead","line":289,"call":"tfresource.RetryWhenNotFound","codes":[]}
+{"kind":"waiter","func":"waitQueueAttributesPropagated","line":614,"pending":"[]string{queueAttributeStateNotEqual}","target":"[]string{queueAttributeStateEqual}","timeout":"timeout","delay":null,"mintimeout":"5 * time.Second"}
+{"kind":"waiter","func":"waitQueueDeleted","line":630,"pending":"[]string{queueStateExists}","target":"[]string{}","timeout":"timeout","delay":null,"mintimeout":"3 * time.Second"}

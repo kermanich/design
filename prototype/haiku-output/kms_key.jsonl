@@ -1,0 +1,10 @@
+{"kind":"waiter","func":"waitKeyDeleted","line":651,"pending":"enum.Slice(awstypes.KeyStateDisabled, awstypes.KeyStateEnabled)","target":"[]string{}","timeout":"timeout","delay":null,"mintimeout":null}
+{"kind":"retry","func":"findKeyInfo","line":328,"call":"tfresource.RetryWhenNewResourceNotFound","codes":[]}
+{"kind":"retry","func":"updateKeyEnabled","line":522,"call":"tfresource.RetryWhenIsA","codes":["*awstypes.NotFoundException"]}
+{"kind":"retry","func":"updateKeyPolicy","line":554,"call":"tfresource.RetryWhenIsOneOf2","codes":["*awstypes.NotFoundException","*awstypes.MalformedPolicyDocumentException"]}
+{"kind":"retry","func":"updateKeyRotationEnabled","line":594,"call":"tfresource.RetryWhenIsOneOf2","codes":["*awstypes.NotFoundException","*awstypes.DisabledException"]}
+{"kind":"force_new","attr":"custom_key_store_id","line":67}
+{"kind":"force_new","attr":"customer_master_key_spec","line":73}
+{"kind":"force_new","attr":"key_usage","line":105}
+{"kind":"force_new","attr":"multi_region","line":113}
+{"kind":"force_new","attr":"xks_key_id","line":128}

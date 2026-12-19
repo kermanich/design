@@ -1,0 +1,10 @@
+[package]
+name = "near"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+fastrand = "2"
+serde_json = "1"
+wasmtime = { version = "51.0.2", default-features = false, features = ["cranelift", "runtime", "wat", "std"] }
+[profile.release]
+debug = 1

@@ -1,0 +1,8 @@
+[package]
+name = "sched"
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+fastrand = "2"
+[profile.release]
+debug = 1

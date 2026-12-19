@@ -1,0 +1,1 @@
+Facts extracted by Claude Haiku from the Terraform AWS provider (MPL-2.0), repository `hashicorp/terraform-provider-aws`, commit `2e4ba701d503`. These files stay under MPL-2.0. `truth.jsonl` is the answer key from `tools/waiters`. `loses_data.txt` and `unsure.txt` come from Haiku's own knowledge, are known to contain mistakes, and must not be used as a safety list.

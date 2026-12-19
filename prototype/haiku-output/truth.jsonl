@@ -1,0 +1,85 @@
+{"attr":"\"availability_zone_name\"","file":"efs_file_system.go","kind":"force_new","line":62}
+{"attr":"\"creation_token\"","file":"efs_file_system.go","kind":"force_new","line":69}
+{"attr":"names.AttrEncrypted","file":"efs_file_system.go","kind":"force_new","line":80}
+{"attr":"names.AttrKMSKeyID","file":"efs_file_system.go","kind":"force_new","line":94}
+{"attr":"\"performance_mode\"","file":"efs_file_system.go","kind":"force_new","line":137}
+{"delay":"2 * time.Second","file":"efs_file_system.go","func":"waitFileSystemAvailable","kind":"waiter","line":509,"mintimeout":"3 * time.Second","pending":"enum.Slice(awstypes.LifeCycleStateCreating, awstypes.LifeCycleStateUpdating)","refresh":"statusFileSystem(conn, fileSystemID)","target":"enum.Slice(awstypes.LifeCycleStateAvailable)","timeout":"timeout"}
+{"delay":"2 * time.Second","file":"efs_file_system.go","func":"waitFileSystemDeleted","kind":"waiter","line":531,"mintimeout":"3 * time.Second","pending":"enum.Slice(awstypes.LifeCycleStateAvailable, awstypes.LifeCycleStateDeleting)","refresh":"statusFileSystem(conn, fileSystemID)","target":"[]string{}","timeout":"timeout"}
+{"attr":"\"at_rest_encryption_enabled\"","file":"elasticache_replication_group.go","kind":"force_new","line":78}
+{"attr":"\"data_tiering_enabled\"","file":"elasticache_replication_group.go","kind":"force_new","line":152}
+{"attr":"\"durability\"","file":"elasticache_replication_group.go","kind":"force_new","line":158}
+{"attr":"\"global_replication_group_id\"","file":"elasticache_replication_group.go","kind":"force_new","line":200}
+{"attr":"names.AttrKMSKeyID","file":"elasticache_replication_group.go","kind":"force_new","line":224}
+{"attr":"\"network_type\"","file":"elasticache_replication_group.go","kind":"force_new","line":279}
+{"attr":"names.AttrPort","file":"elasticache_replication_group.go","kind":"force_new","line":368}
+{"attr":"\"replication_group_id\"","file":"elasticache_replication_group.go","kind":"force_new","line":400}
+{"attr":"\"security_group_names\"","file":"elasticache_replication_group.go","kind":"force_new","line":410}
+{"attr":"\"snapshot_arns\"","file":"elasticache_replication_group.go","kind":"force_new","line":422}
+{"attr":"\"snapshot_name\"","file":"elasticache_replication_group.go","kind":"force_new","line":446}
+{"attr":"\"subnet_group_name\"","file":"elasticache_replication_group.go","kind":"force_new","line":452}
+{"args":["ctx","timeout","func"],"call":"tfresource.RetryWhenIsA","file":"elasticache_replication_group.go","func":"resourceReplicationGroupDelete","kind":"retry","line":1401}
+{"args":["ctx","timeout","func"],"call":"tfresource.RetryWhenIsA","file":"elasticache_replication_group.go","func":"disassociateReplicationGroup","kind":"retry","line":1433}
+{"delay":"delay","file":"elasticache_replication_group.go","func":"waitReplicationGroupAvailable","kind":"waiter","line":1685,"mintimeout":"10 * time.Second","pending":"[]string{ replicationGroupStatusCreating, replicationGroupStatusModifying, replicationGroupStatusSnapshotting, }","refresh":"statusReplicationGroup(conn, replicationGroupID)","target":"[]string{replicationGroupStatusAvailable}","timeout":"timeout"}
+{"delay":"30 * time.Second","file":"elasticache_replication_group.go","func":"waitReplicationGroupDeleted","kind":"waiter","line":1708,"mintimeout":"10 * time.Second","pending":"[]string{ replicationGroupStatusCreating, replicationGroupStatusAvailable, replicationGroupStatusDeleting, }","refresh":"statusReplicationGroup(conn, replicationGroupID)","target":"[]string{}","timeout":"timeout"}
+{"delay":"30 * time.Second","file":"elasticache_replication_group.go","func":"waitReplicationGroupMemberClustersAvailable","kind":"waiter","line":1779,"mintimeout":"10 * time.Second","pending":"[]string{ cacheClusterStatusCreating, cacheClusterStatusDeleting, cacheClusterStatusModifying, cacheClusterStatusSnapshotting, }","refresh":"statusReplicationGroupMemberClusters(conn, replicationGroupID)","target":"[]string{cacheClusterStatusAvailable}","timeout":"timeout"}
+{"attr":"\"customer_owned_ipv4_pool\"","file":"elbv2_load_balancer.go","kind":"force_new","line":150}
+{"attr":"\"internal\"","file":"elbv2_load_balancer.go","kind":"force_new","line":269}
+{"attr":"\"load_balancer_type\"","file":"elbv2_load_balancer.go","kind":"force_new","line":294}
+{"attr":"names.AttrName","file":"elbv2_load_balancer.go","kind":"force_new","line":317}
+{"attr":"names.AttrNamePrefix","file":"elbv2_load_balancer.go","kind":"force_new","line":325}
+{"delay":"30 * time.Second","file":"elbv2_load_balancer.go","func":"waitLoadBalancerActive","kind":"waiter","line":1227,"mintimeout":"10 * time.Second","pending":"enum.Slice(awstypes.LoadBalancerStateEnumProvisioning, awstypes.LoadBalancerStateEnumFailed)","refresh":"statusLoadBalancer(conn, arn)","target":"enum.Slice(awstypes.LoadBalancerStateEnumActive)","timeout":"timeout"}
+{"args":["ctx","timeout","0","func"],"call":"tfresource.RetryUntilEqual","file":"elbv2_load_balancer.go","func":"waitForALBNetworkInterfacesToDetach","kind":"retry","line":1256}
+{"args":["ctx","timeout","func"],"call":"tfresource.RetryUntilNotFound","file":"elbv2_load_balancer.go","func":"waitForALBNetworkInterfacesToDetach","kind":"retry","line":1268}
+{"args":["ctx","timeout","0","func"],"call":"tfresource.RetryUntilEqual","file":"elbv2_load_balancer.go","func":"waitForNLBNetworkInterfacesToDetach","kind":"retry","line":1300}
+{"delay":"30 * time.Second","file":"elbv2_load_balancer.go","func":"waitCapacityReservationProvisioned","kind":"waiter","line":1313,"mintimeout":"10 * time.Second","pending":"enum.Slice(awstypes.CapacityReservationStateEnumPending, awstypes.CapacityReservationStateEnumFailed, awstypes.CapacityReservationStateEnumRebalancing)","refresh":"statusCapacityReservation(conn, lbArn)","target":"enum.Slice(awstypes.CapacityReservationStateEnumProvisioned)","timeout":"timeout"}
+{"attr":"\"custom_key_store_id\"","file":"kms_key.go","kind":"force_new","line":67}
+{"attr":"\"customer_master_key_spec\"","file":"kms_key.go","kind":"force_new","line":73}
+{"attr":"\"key_usage\"","file":"kms_key.go","kind":"force_new","line":105}
+{"attr":"\"multi_region\"","file":"kms_key.go","kind":"force_new","line":113}
+{"attr":"\"xks_key_id\"","file":"kms_key.go","kind":"force_new","line":128}
+{"args":["ctx","propagationTimeout","func","isNewResource"],"call":"tfresource.RetryWhenNewResourceNotFound","file":"kms_key.go","func":"findKeyInfo","kind":"retry","line":328}
+{"args":["ctx","propagationTimeout","updateFunc"],"call":"tfresource.RetryWhenIsA","file":"kms_key.go","func":"updateKeyEnabled","kind":"retry","line":522}
+{"args":["ctx","propagationTimeout","updateFunc"],"call":"tfresource.RetryWhenIsOneOf2","file":"kms_key.go","func":"updateKeyPolicy","kind":"retry","line":554}
+{"args":["ctx","keyRotationUpdatedTimeout","updateFunc"],"call":"tfresource.RetryWhenIsOneOf2","file":"kms_key.go","func":"updateKeyRotationEnabled","kind":"retry","line":594}
+{"file":"kms_key.go","func":"waitKeyDeleted","kind":"waiter","line":651,"pending":"enum.Slice(awstypes.KeyStateDisabled, awstypes.KeyStateEnabled)","refresh":"statusKeyState(conn, keyID)","target":"[]string{}","timeout":"timeout"}
+{"attr":"names.AttrAvailabilityZone","file":"rds_instance.go","kind":"force_new","line":154}
+{"attr":"\"backup_target\"","file":"rds_instance.go","kind":"force_new","line":166}
+{"attr":"\"character_set_name\"","file":"rds_instance.go","kind":"force_new","line":200}
+{"attr":"\"custom_iam_instance_profile\"","file":"rds_instance.go","kind":"force_new","line":217}
+{"attr":"\"db_name\"","file":"rds_instance.go","kind":"force_new","line":234}
+{"attr":"names.AttrEngine","file":"rds_instance.go","kind":"force_new","line":313}
+{"attr":"names.AttrKMSKeyID","file":"rds_instance.go","kind":"force_new","line":379}
+{"attr":"\"nchar_character_set_name\"","file":"rds_instance.go","kind":"force_new","line":491}
+{"attr":"\"restore_to_point_in_time\"","file":"rds_instance.go","kind":"force_new","line":591}
+{"attr":"names.AttrBucketName","file":"rds_instance.go","kind":"force_new","line":640}
+{"attr":"names.AttrBucketPrefix","file":"rds_instance.go","kind":"force_new","line":645}
+{"attr":"\"ingestion_role\"","file":"rds_instance.go","kind":"force_new","line":650}
+{"attr":"\"source_engine\"","file":"rds_instance.go","kind":"force_new","line":655}
+{"attr":"\"source_engine_version\"","file":"rds_instance.go","kind":"force_new","line":660}
+{"attr":"\"snapshot_identifier\"","file":"rds_instance.go","kind":"force_new","line":674}
+{"attr":"names.AttrStorageEncrypted","file":"rds_instance.go","kind":"force_new","line":683}
+{"attr":"\"timezone\"","file":"rds_instance.go","kind":"force_new","line":701}
+{"attr":"names.AttrUsername","file":"rds_instance.go","kind":"force_new","line":723}
+{"args":["ctx","propagationTimeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceCreate","kind":"retry","line":1220}
+{"args":["ctx","propagationTimeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceCreate","kind":"retry","line":1475}
+{"args":["ctx","propagationTimeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceCreate","kind":"retry","line":1691}
+{"args":["ctx","propagationTimeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceCreate","kind":"retry","line":1915}
+{"args":["ctx","timeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceUpdate","kind":"retry","line":2390}
+{"args":["ctx","d.Timeout(schema.TimeoutUpdate)","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"resourceInstanceDelete","kind":"retry","line":2514}
+{"args":["ctx","propagationTimeout","func","errCodeInvalidParameterValue","\"ENHANCED_MONITORING\""],"call":"tfresource.RetryWhenAWSErrMessageContains","file":"rds_instance.go","func":"dbInstanceCreateReadReplica","kind":"retry","line":2584}
+{"args":["ctx","timeout","func","func"],"call":"tfresource.RetryWhen","file":"rds_instance.go","func":"dbInstanceModify","kind":"retry","line":2862}
+{"args":["ctx","timeout","func"],"call":"tfresource.RetryWhenIsA","file":"rds_instance.go","func":"dbInstanceConvertToMultiTenant","kind":"retry","line":2896}
+{"file":"rds_instance.go","func":"waitDBInstanceAvailable","kind":"waiter","line":3103,"pending":"[]string{ instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringIAMDatabaseAuth, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusMaintenance, instanceStatusModifying, instanceStatusMovingToVPC, instanceStatusRebooting, instanceStatusRenaming, instanceStatusResettingMasterCredentials, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageConfigUpgrade, instanceStatusStorageFull, instanceStatusStorageInitialization, instanceStatusUpgrading, }","refresh":"statusDBInstance(conn, id)","target":"[]string{instanceStatusAvailable, instanceStatusStorageOptimization}","timeout":"timeout"}
+{"continuoustargetoccurence":"2","delay":"10 * time.Second","file":"rds_instance.go","func":"waitDBInstanceStopped","kind":"waiter","line":3139,"mintimeout":"3 * time.Second","pending":"[]string{ instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringIAMDatabaseAuth, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusMaintenance, instanceStatusModifying, instanceStatusMovingToVPC, instanceStatusRebooting, instanceStatusRenaming, instanceStatusResettingMasterCredentials, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageFull, instanceStatusUpgrading, }","refresh":"statusDBInstance(conn, id)","target":"[]string{instanceStatusStopped}","timeout":"timeout"}
+{"file":"rds_instance.go","func":"waitDBInstanceDeleted","kind":"waiter","line":3184,"pending":"[]string{ instanceStatusAvailable, instanceStatusBackingUp, instanceStatusConfiguringEnhancedMonitoring, instanceStatusConfiguringLogExports, instanceStatusCreating, instanceStatusDeletePreCheck, instanceStatusDeleting, instanceStatusIncompatibleParameters, instanceStatusIncompatibleRestore, instanceStatusModifying, instanceStatusStarting, instanceStatusStopping, instanceStatusStorageFull, instanceStatusStorageOptimization, }","refresh":"statusDBInstance(conn, id)","target":"[]string{}","timeout":"timeout"}
+{"file":"rds_instance.go","func":"waitBlueGreenDeploymentAvailable","kind":"waiter","line":3297,"pending":"[]string{\"PROVISIONING\"}","refresh":"statusBlueGreenDeployment(conn, id)","target":"[]string{\"AVAILABLE\"}","timeout":"timeout"}
+{"file":"rds_instance.go","func":"waitBlueGreenDeploymentSwitchoverCompleted","kind":"waiter","line":3323,"pending":"[]string{\"AVAILABLE\", \"SWITCHOVER_IN_PROGRESS\"}","refresh":"statusBlueGreenDeployment(conn, id)","target":"[]string{\"SWITCHOVER_COMPLETED\"}","timeout":"timeout"}
+{"file":"rds_instance.go","func":"waitBlueGreenDeploymentDeleted","kind":"waiter","line":3353,"pending":"[]string{\"PROVISIONING\", \"AVAILABLE\", \"SWITCHOVER_IN_PROGRESS\", \"SWITCHOVER_COMPLETED\", \"INVALID_CONFIGURATION\", \"SWITCHOVER_FAILED\", \"DELETING\"}","refresh":"statusBlueGreenDeployment(conn, id)","target":"[]string{}","timeout":"timeout"}
+{"attr":"\"fifo_queue\"","file":"sqs_queue.go","kind":"force_new","line":71}
+{"attr":"names.AttrName","file":"sqs_queue.go","kind":"force_new","line":111}
+{"attr":"names.AttrNamePrefix","file":"sqs_queue.go","kind":"force_new","line":118}
+{"args":["ctx","d.Timeout(schema.TimeoutCreate) / 2","func","errCodeQueueDeletedRecently"],"call":"tfresource.RetryWhenAWSErrCodeEquals","file":"sqs_queue.go","func":"resourceQueueCreate","kind":"retry","line":245}
+{"args":["ctx","d.Timeout(schema.TimeoutCreate) / 2","func","errCodeQueueDeletedRecently"],"call":"tfresource.RetryWhenAWSErrCodeEquals","file":"sqs_queue.go","func":"resourceQueueCreate","kind":"retry","line":253}
+{"args":["ctx","queueReadTimeout","func"],"call":"tfresource.RetryWhenNotFound","file":"sqs_queue.go","func":"resourceQueueRead","kind":"retry","line":289}
+{"continuoustargetoccurence":"6","file":"sqs_queue.go","func":"waitQueueAttributesPropagated","kind":"waiter","line":614,"mintimeout":"5 * time.Second","notfoundchecks":"10","pending":"[]string{queueAttributeStateNotEqual}","refresh":"statusQueueAttributeState(conn, url, expected)","target":"[]string{queueAttributeStateEqual}","timeout":"timeout"}
+{"continuoustargetoccurence":"15","file":"sqs_queue.go","func":"waitQueueDeleted","kind":"waiter","line":630,"mintimeout":"3 * time.Second","notfoundchecks":"5","pending":"[]string{queueStateExists}","refresh":"statusQueueState(conn, url)","target":"[]string{}","timeout":"timeout"}

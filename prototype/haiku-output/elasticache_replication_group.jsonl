@@ -1,0 +1,17 @@
+{"kind":"force_new","attr":"at_rest_encryption_enabled","line":78}
+{"kind":"force_new","attr":"data_tiering_enabled","line":152}
+{"kind":"force_new","attr":"durability","line":158}
+{"kind":"force_new","attr":"global_replication_group_id","line":200}
+{"kind":"force_new","attr":"names.AttrKMSKeyID","line":224}
+{"kind":"force_new","attr":"network_type","line":279}
+{"kind":"force_new","attr":"names.AttrPort","line":368}
+{"kind":"force_new","attr":"replication_group_id","line":400}
+{"kind":"force_new","attr":"security_group_names","line":410}
+{"kind":"force_new","attr":"snapshot_arns","line":422}
+{"kind":"force_new","attr":"snapshot_name","line":446}
+{"kind":"force_new","attr":"subnet_group_name","line":452}
+{"kind":"retry","func":"resourceReplicationGroupDelete","line":1401,"call":"tfresource.RetryWhenIsA","codes":["*awstypes.InvalidReplicationGroupStateFault"]}
+{"kind":"retry","func":"disassociateReplicationGroup","line":1433,"call":"tfresource.RetryWhenIsA","codes":["*awstypes.InvalidGlobalReplicationGroupStateFault"]}
+{"kind":"waiter","func":"waitReplicationGroupAvailable","line":1685,"pending":"[]string{replicationGroupStatusCreating, replicationGroupStatusModifying, replicationGroupStatusSnapshotting}","target":"[]string{replicationGroupStatusAvailable}","timeout":"timeout","delay":"delay","mintimeout":"10 * time.Second"}
+{"kind":"waiter","func":"waitReplicationGroupDeleted","line":1708,"pending":"[]string{replicationGroupStatusCreating, replicationGroupStatusAvailable, replicationGroupStatusDeleting}","target":"[]string{}","timeout":"timeout","delay":"30 * time.Second","mintimeout":"10 * time.Second"}
+{"kind":"waiter","func":"waitReplicationGroupMemberClustersAvailable","line":1779,"pending":"[]string{cacheClusterStatusCreating, cacheClusterStatusDeleting, cacheClusterStatusModifying, cacheClusterStatusSnapshotting}","target":"[]string{cacheClusterStatusAvailable}","timeout":"timeout","delay":"30 * time.Second","mintimeout":"10 * time.Second"}
