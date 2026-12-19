@@ -2,7 +2,7 @@
 
 A base resource works on our own nodes and in clouds, and is defined by a protocol that programs already speak. The reasons are in [`../IDEA.md`](../IDEA.md), section 11. This file fixes what all designs share.
 
-**Status, 2026-12-19:** all 19 designs are written from documentation, source code and incident reports. **Nothing in them has been built or tested**, and footprints are estimates. This contract was then corrected where several designs found the same mistake. [Decisions for the owner](#decisions-for-the-owner) are at the end.
+**Status, 2026-12-19:** all 19 designs are written from documentation, source code and incident reports. **Nothing in them has been built, and only OpenBao has been tested**, on a laptop. Other footprints are estimates. This contract was then corrected where several designs found the same mistake. [Decisions for the owner](#decisions-for-the-owner) are at the end.
 
 ## The list
 
@@ -84,9 +84,9 @@ access:
 7. **Day 1, 2 and 3 operations are part of the type.** Each one declares its effect: changes the spec, acts and changes only status, creates a new resource and proposes a cutover, holds an expiring claim, or opens a session.
 8. **Say which operations lose data.** Those need a signature. Anything not declared counts as losing data.
 9. **Missing never means delete, and for data it never means recreate.**
-10. **Running things keep running** with the control plane, Git or a neighbour down. No program needs the control plane's permission to continue, and a node restarts its copies alone, also after a reboot. Inside an installation there is no time limit. Outside there is, because others check expiry dates: public certificates end, and access to clouds lasts 12 to 30 hours once all signers of a cell are gone too.
+10. **Running things keep running** with the control plane, Git or a neighbour down. No program needs the control plane's permission to continue, and a node restarts its copies alone, also after a reboot. Inside an installation there is no time limit. Outside there is, because others check expiry dates: public certificates end, and access to clouds lasts 12 to 30 hours once a cell can no longer sign (OpenBao and the couriers gone too).
 11. **The core stores little:** copies and similar mass items are small rows, not objects. Heartbeats, metrics and logs never enter the core's log.
-12. **No Kubernetes API, CSI, CNI or Terraform provider.** Our own code is Rust; in-kernel eBPF is C. We run whole proven engines such as PostgreSQL, Envoy, Valkey or Kafka and write the operations around them. What we ship needs a licence that fits an Apache-2.0 product. State each engine's licence and how healthy its project is.
+12. **No Kubernetes API, CSI, CNI or Terraform provider.** Our own code is Rust; in-kernel eBPF is C. We run whole proven engines such as PostgreSQL, Envoy, Valkey, Kafka or OpenBao and write the operations around them. What we ship needs a licence that fits an Apache-2.0 product. State each engine's licence and how healthy its project is.
 13. **Small:** give idle memory and CPU for the `dev` and the self-hosted `production` class.
 
 ## Who owns what
@@ -124,7 +124,7 @@ These belong to the core or the nodes. Almost every design depends on them, and 
 
 1. **`Node` and node groups:** joining, labels, drains, releases of image and agent, the image store on each node, access to a machine's power control. `Pod`, `NodeService`, `Registry` and `Identity` ask for it outright, and five more need something from it.
 2. **The network between nodes:** addresses of copies, encryption, the internal name resolver, the datapath and its Envoy, the node's own firewall. `Service` and `NetworkPolicy` ask for it outright. `StatefulService` and `Domain` need it too.
-3. **The keeper and the signers:** small processes beside the store that hold keys and issue certificates. `Secret`, `Identity`, `Domain`, `Postgres` and `Registry` use them. **This is security-critical code that needs an outside review.**
+3. **OpenBao and the courier** run beside the core, and `Secret`, `Identity`, `Domain`, `Postgres` and `Registry` use them. OpenBao stores values and signs. The courier, a small process of ours, checks placement and `access`, fetches, and encrypts for one node. The design is in [`secret.md`](secret.md), section 6. Still open: how a value reaches a second cell. **The courier is security-critical code that needs an outside review** before it guards other people's data.
 4. **One migration procedure** for changing the class of data: copy, catch up, compare, short pause, switch, way back.
 5. **One health question** with five possible answers, defined in [`telemetry.md`](telemetry.md). Rollouts, alerts and upgrades should all ask it the same way.
 6. **One schedule type** for jobs, backups and maintenance windows, defined in [`job.md`](job.md).
@@ -138,12 +138,13 @@ Memory on each of three machines before any program of yours runs, two disks eac
 | `Stream` on Kafka | 5 GiB | you use streams |
 | `Queue` on RabbitMQ | 0.4 GiB idle, 4 GiB reserved | you use queues |
 | `Postgres`, per database | 0.25 GiB | per database |
+| OpenBao | about 0.1 GiB measured idle, 0.5 GiB reserved | always |
 | `Telemetry`, `Entry`, node programs | about 0.7 GiB | always |
 
 So a small site needs machines with 32 GiB at the very least, better 64 GiB, and **Ceph is most of it**.
 
 ## Decisions for the owner
-The designs ask 93 questions, each with a recommendation. Most can be accepted as written. These eight change the shape of the system. Decisions 1, 2, 3 and 6 each concern one [add-on](../IDEA.md), not the core, so they can wait and can be changed later:
+The designs ask 93 questions, each with a recommendation. Most can be accepted as written. These eight change the shape of the system; number 5 is decided. Decisions 1, 2, 3 and 6 each concern one [add-on](../IDEA.md), not the core, so they can wait and can be changed later:
 
 | # | Question | Recommendation |
 |---|---|---|
@@ -151,7 +152,7 @@ The designs ask 93 questions, each with a recommendation. Most can be accepted a
 | 2 | A second storage engine (DRBD) for `Volume`, as its design proposes? | **No, against both designs.** If we must run Ceph anyway, let it serve replicated volumes too. Each of DRBD's last four releases fixed silent divergence or lost writes, and it needs an extra kernel module. The price: backups then need a second Ceph or another site, which `Bucket` asks for anyway |
 | 3 | `Queue`: AMQP 1.0 on RabbitMQ, or Kafka's queue mode? | AMQP 1.0, built last. Look at Kafka again when its C client leaves preview and it can retry with a delay |
 | 4 | Network closed by default, with `uses` as the permission? | Yes. Imported systems start in report mode |
-| 5 | Write our own secret store and identity signers instead of OpenBao and SPIRE? | Yes, if an outside security review is in the budget. Otherwise OpenBao |
+| 5 | Write our own secret store and identity signers instead of OpenBao and SPIRE? | **Decided on 2026-12-19: OpenBao** stores secrets and signs certificates and tokens, unmodified and outside the cluster. Ours is only the courier. SPIRE is not used |
 | 6 | Patroni and etcd inside `Postgres`, written in Python and Go? | Yes. They run as finished engines, like Postgres itself |
 | 7 | Design `Node` and the node network next? | Yes, before any component spec |
 | 8 | Accept that Azure is the weakest cloud at first? | Yes: no `Bucket`, and our own Kafka and RabbitMQ on its machines |

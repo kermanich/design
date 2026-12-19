@@ -2,6 +2,8 @@
 
 Status: design, 2026-12-19. Nothing here was tested. Numbers marked *(estimate)* are ours.
 
+> **Decided since (2026-12-19): no DRBD.** `Bucket` needs Ceph anyway, so the class `replicated` uses Ceph block devices, installed by the `bucket` add-on. Where this document explains DRBD, read it as the reasons and rules we compared. The rules for cut-off, encryption and growing stay valid.
+
 ## 1. What it is
 
 `Volume` is storage that outlives the copy using it. It has two modes:
@@ -109,7 +111,7 @@ spec:
 |---|---|---|---|---|
 | `dev` | local volume | `process` | none | restart |
 | `local` (production, for self-replicating engines) | LVM on local disks | `process` | none; **everything since the last backup if the machine dies** | restart |
-| `replicated` (production) | DRBD, 2 replicas and a third vote | `machine` | none | 1–2 min *(estimate)* |
+| `replicated` (production) | Ceph block device, 3 copies | `machine` | none | 1–2 min *(estimate)* |
 | `ceph`, `array` | existing system | as its owner declares | as declared | 1–2 min *(estimate)* |
 | AWS | EBS `gp3`; `zonal-ha`: [multi-AZ](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-multi-az-volumes.html) | `machine`; `zone` | none while the standby is in sync | minutes; failover designed for 10 s |
 | Google | Hyperdisk Balanced; High Availability variant | `machine`; `zone` | none | minutes |
@@ -286,7 +288,7 @@ I found no independent post-mortem of DRBD 9. Its record rests on the vendor, it
 
 ## 14. Open questions
 
-1. **DRBD or Ceph as the default?** Recommended: DRBD behind the gate, Ceph by connection. If most users will have ten or more storage machines, Ceph deserves another look, because it would also serve `Bucket`.
+1. **DRBD or Ceph as the default?** *Decided: Ceph.* The earlier recommendation was: DRBD behind the gate, Ceph by connection. If most users will have ten or more storage machines, Ceph deserves another look, because it would also serve `Bucket`.
 2. **Require Linux 7.5 for `replicated`?** Recommended: no. Ship the module for 6.12 and later, and drop it once the long-term distributions ship 7.5.
 3. **`restoreWindow` does not fit.** The README means "any moment", but volumes restore only to snapshots. Recommended: add a promise `restorePoints` (interval and age).
 4. **Add `reboot` to `survives`?** A `local` disk survives a reboot but not the loss of the machine, and `process` undersells that. Recommended: yes, between `process` and `machine`. A cloud machine's own disks would still be marked as lost on stop and start.

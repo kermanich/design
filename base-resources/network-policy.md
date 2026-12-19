@@ -115,7 +115,7 @@ There is no `class` field. Each end is checked where it runs, so the guarantee f
 | Carrier | Cost | Decision |
 |---|---|---|
 | Address map per node | a little memory; can be out of date | **used everywhere** |
-| WireGuard between nodes | larger packets, CPU for encryption (no trustworthy figure found; to be measured) | **on by default** on own nodes; can be off where the network below already encrypts and checks addresses |
+| WireGuard between nodes | larger packets, CPU for encryption (no trustworthy figure found; to be measured) | **always on** in the first version, in clouds too ([`node-network.md`](node-network.md)). Switching it off comes only after measurements |
 | mTLS through a proxy | Istio states 0.06 vCPU and 12 MB per 1,000 requests/s for its node proxy, 0.20 and 60 MB for a sidecar ([docs](https://istio.io/latest/docs/ops/deployment/performance-and-scalability/)) | not required; programs can use certificates from `Identity` |
 
 - **Both ends check.** A node knows its own copies for certain, because it started them, and looks up only the far end. So one cut-off node with an old map cannot open a wrong path alone.

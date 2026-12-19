@@ -131,7 +131,7 @@ Records held by external-dns must be excluded there first. Until then the plan r
 - **DNS-01 never touches the real zone.** `_acme-challenge.<name>` is a lasting CNAME into a zone that holds only validation tokens. The renewer can write there and nowhere else.
 - **Two authorities.** After a day of failures the second is tried. Self-hosted defaults are Let's Encrypt and [ZeroSSL](https://zerossl.com/documentation/acme/) (free, needs an account key). CAA records also name our accounts [where the authority supports it](https://letsencrypt.org/docs/caa/), so someone who takes over a name still gets no certificate there.
 - **A budget per authority.** Let's Encrypt allows [50 new certificates per registered domain a week, and 5 for the same name](https://letsencrypt.org/docs/rate-limits/). Renewals that follow Renewal Information are exempt. The plan says "500 new names take 10 weeks, use a wildcard". `dev` never uses a public authority.
-- **Internal names** get certificates from the installation's own authority, limited to internal zones. The renewer signs them, so this also works with the core down.
+- **Internal names** get certificates from the installation's own authority, limited to internal zones. The renewer makes the key and asks the [courier](secret.md), which has OpenBao sign (engine `hosts-ca/`). This also works with the core down. With OpenBao down, renewal waits and the old certificate stays in use.
 
 **Lifetimes shrink, and the safety margin with them:**
 

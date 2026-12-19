@@ -135,7 +135,7 @@ spec:
 ## 6. How it works on our own nodes
 
 ### The address
-- **A virtual IP plus a DNS name that always returns it.** There is one virtual IP per cell that has copies. It never changes while the object lives, so stale DNS caches do no harm.
+- **A virtual IP plus a DNS name that always returns it.** There is one virtual IP in every cell that runs copies or callers. It never changes while the object lives, so stale DNS caches do no harm.
 - The **caller's** node picks the copy, so there is no balancer in the middle to lose.
 - `copies.checkout.…` lists the ready copies, for programs that balance themselves.
 

@@ -110,7 +110,7 @@ No third-party engine is shipped: the core and the node agent do the work.
 | Class | Implementation | Promises | Idle footprint |
 |---|---|---|---|
 | `dev` | one machine | survives `process` | no process, no CPU; about 3 KB per Job and 0.3 KB per kept run *(est.)* |
-| `nodes` (production) | our nodes, control plane on 3 machines | survives `machine`, or `zone` if both span three. `maxDowntime` about 6 min *(est.: 5 to declare a machine lost, then place and start)* | same |
+| `nodes` (production) | our nodes, control plane on 3 machines | survives `machine`, or `zone` if both span three. `maxDowntime` about 1 min *(est.: 30 s to declare a machine lost, see [`node.md`](node.md), then place and start)* | same |
 | `aws` | **Batch on Fargate**; Batch multi-node on EC2 for `startTogether` | survives `zone`; with `startTogether` only `machine` | no process; our row |
 | `google` | Cloud Run job | survives `zone` | same |
 | `azure` | Container Apps job, one execution per copy | survives `zone` only in a zone-redundant environment | same |

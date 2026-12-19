@@ -1,6 +1,6 @@
 # kermanich: the idea
 
-**Status:** version 3, 2026-12-19. Version 2 corrected the idea after a throwaway prototype; version 3 adds production without a cloud, base resources, and the storage and scale design. [`LESSONS.md`](LESSONS.md) says what was tested and what was not, [`research/`](research/) holds the sourced evidence, and [`base-resources/`](base-resources/) designs each base resource. Points marked **(v2)** and **(v3)** are newer than the first agreement. Component specs come next.
+**Status:** version 4, 2026-12-19. Version 2 corrected the idea after a throwaway prototype; version 3 added production without a cloud, base resources, and the storage and scale design; version 4 uses OpenBao for secrets and signing. [`LESSONS.md`](LESSONS.md) says what was tested and what was not, [`research/`](research/) holds the sourced evidence, and [`base-resources/`](base-resources/) designs each base resource. Points marked **(v2)**, **(v3)** and **(v4)** are newer than the first agreement. Component specs come next.
 
 ## 1. What it is
 
@@ -235,10 +235,10 @@ targets/prod-us/target.yaml  installation us-prod, namespace /shop, shop pinned 
 
 - **An add-on contains** a controller (an engine), its types and classes, and, where needed, services that it runs. One pinned line in the root repository installs it. After that, namespaces can choose its classes.
 - **Removing an add-on deletes nothing.** Its resources are remembered and stay as they are.
-- **The core keeps only** the store, the keeper and signers, the node agent and the node network, the contracts of the base resources, their `dev` classes, and an `external` class. `external` points to something you already run, such as an S3 address or a Postgres server. It makes production without a cloud possible before any storage add-on exists.
+- **The core keeps only** the store, the courier with OpenBao beside it **(v4)**, the node agent and the node network, the contracts of the base resources, their `dev` classes, and an `external` class. `external` points to something you already run, such as an S3 address or a Postgres server. It makes production without a cloud possible before any storage add-on exists.
 
 **An add-on's services run inside the cluster**, as ordinary `StatefulService` or `Service` objects, under four rules:
-1. Nothing the core needs in order to start may run there: not the store, keys, node agent or node network.
+1. Nothing the core needs in order to start may run there: not the store, OpenBao, node agent or node network.
 2. Its images come with the installation bundle and stay on the nodes, so it starts without a registry.
 3. Its controller runs beside the core, not in the cluster, so it can still repair a cluster whose storage is broken.
 4. With the controller down, its services keep working, including failover.
@@ -268,7 +268,7 @@ Kubernetes gave the industry portable words for compute and networking: Pod, Ser
 - **OCI images and registries: fully supported.**
 - **Helm charts: imported, not served.** A chart is rendered and translated into kermanich resources before the commit, so what is merged is plain kermanich data. Anything that needs a Kubernetes API at run time (operators, custom resources, webhooks) does not translate and is reported.
 - **(v2) Applications translate, Kubernetes add-ons do not.** Of 17 charts tried, 7 need no Kubernetes API, 5 need it in part, and 5 depend on it. Most of those 5 do a job kermanich must do natively: certificates, ingress, metrics.
-- **(v2)** Secrets that a chart generates go into the secret store during import and are kept for later imports. They never reach Git.
+- **(v2)** Secrets that a chart generates go into OpenBao during import and are kept for later imports. They never reach Git.
 - **(v2)** The workload model needs stable names and ordered start, one copy per node, a program's own name and address as variables, and an answer for Kubernetes-style DNS names. Chart hooks become workflow steps.
 - **No Kubernetes API at all.**
 
@@ -288,6 +288,8 @@ Kubernetes gave the industry portable words for compute and networking: Pod, Ser
 | **Core** | API, namespace tree, policy in-process, plans, signatures, deletion gate, operations, workflows, streams, timers |
 | **Engines** | plan and act for one cloud each, with no state of their own |
 | **Credential broker** | short-lived credentials per step. Engines hold no cloud keys |
+| **OpenBao (v4)** | stores secrets, signs workload certificates and tokens. Unmodified, a system service beside the core and outside the cluster: one copy in `dev`, three in production |
+| **Courier (v4)** | the only client of OpenBao. Checks placement and `access`, fetches, encrypts for one node. Keeps no values and no data keys |
 | **Git sync** | reads configuration, posts plans, writes state. GitHub and GitLab first |
 | **Front ends** | CLI, console, and an API for AI agents with their own identity and limits |
 
@@ -298,6 +300,13 @@ Kubernetes gave the industry portable words for compute and networking: Pod, Ser
 - The log stores results, not commands or programs, so replay gives the same state on every version.
 - Replicas compare checksums. Entries are validated before they are written, and there is a safe way to skip a bad one.
 - Rows use a compact binary format. In tests it mattered far more than anything else for the speed of broad queries.
+
+### Secrets and signing (v4)
+- **OpenBao down stops nothing that runs.** Nodes keep what they received, encrypted, and restart copies from it. New copies on other nodes wait. Outside access lasts 12 to 30 hours.
+- **Containers never call OpenBao** and never hold a token for it. Neither does the core: plain values stay out of its memory, log and backups.
+- **It unlocks itself after a power loss** with a key that each machine's TPM releases, or a cloud's key service. The same key is in the recovery kit, split over five people. Without that, lost TPMs would mean lost secrets, backups included.
+- **There are two backups now,** the core's first and OpenBao's second. The yearly drill restores both.
+- The layout, the tests and what got weaker are in [`secret.md`](base-resources/secret.md) and [`identity.md`](base-resources/identity.md).
 
 ### Small programs next to the data (v3)
 - Engines can send published, versioned programs that run inside the store: first a built-in "select these, change that if unchanged", later WebAssembly.
@@ -356,7 +365,7 @@ Drift is found within 5 minutes where events exist, and within 24 hours always. 
 
 ## 16. Licence
 
-Apache-2.0, self-hosted open source. Anything derived from Terraform provider source stays MPL-2.0 in separate files. The sourcing rules are in [`CLAUDE.md`](CLAUDE.md).
+Apache-2.0, self-hosted open source. Anything derived from Terraform provider source stays MPL-2.0 in separate files. **(v4)** OpenBao is MPL-2.0 too; we ship it unmodified, as a separate program. The sourcing rules are in [`CLAUDE.md`](CLAUDE.md).
 
 ## 17. What is proven and what is still a bet
 
@@ -373,14 +382,16 @@ Apache-2.0, self-hosted open source. Anything derived from Terraform provider so
 | A9 | Helm charts translate | applications yes, add-ons no; not yet run |
 | A10 | Haiku extracts provider behaviour correctly | holds on six AWS files; Azure and Google untested |
 
-Not tested at all: **all 19 base resource designs (v3)**, nodes, replicated storage, signatures, policies, moving namespaces, WebAssembly hooks, and real Git hosts.
+**(v4)** OpenBao was tested on a laptop: three copies, loss of one and two, restart, restore, signing. The courier does not exist yet.
+
+Not tested at all: **all 19 base resource designs (v3)** apart from that, nodes, real TPMs, replicated storage, signatures, policies, moving namespaces, WebAssembly hooks, and real Git hosts.
 
 ## 18. Decisions
 
-**Made on 2026-12-19:** production must work without a cloud. No `Pool` and no application queue in the core. Programs and data stay in their own plane.
+**Made on 2026-12-19:** production must work without a cloud. No `Pool` and no application queue in the core. Programs and data stay in their own plane. **(v4)** OpenBao stores secrets and signs certificates, instead of a store and signers of our own.
 
 **Still open, with a recommendation each:**
-1. **Eight decisions from the base resource designs**, among them Ceph as the engine for `Bucket`, one or two storage engines, and the protocol for `Queue`. They are listed at the end of [`base-resources/README.md`](base-resources/README.md#decisions-for-the-owner).
+1. **Seven decisions from the base resource designs**, among them Ceph as the engine for `Bucket`, one or two storage engines, and the protocol for `Queue`. They are listed at the end of [`base-resources/README.md`](base-resources/README.md#decisions-for-the-owner).
 2. **State exchange above 20 installations:** own Git server, or object storage with conditional writes? Recommended: Git first behind a narrow interface, then decide with measurements.
 3. **Who reviews the list of types that hold data?** It decides when a signature is asked for, so it needs a named owner.
 4. **A vanished database stops and asks instead of being recreated.** This differs from Kubernetes and Terraform. Recommended: keep it for types that hold data. The designs of `Postgres`, `Volume` and `Bucket` already assume it.
