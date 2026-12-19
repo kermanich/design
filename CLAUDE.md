@@ -12,6 +12,7 @@
 | Kubernetes, etcd, kcp | Apache-2.0 | yes | yes, with notices | no Kubernetes API in the product |
 | OpenTofu, Terraform up to 1.5.7 | MPL-2.0 | yes | only into files that stay MPL-2.0 | no |
 | Terraform providers, plugin SDKs, `tfplugin*.proto` | MPL-2.0 | yes | only into files that stay MPL-2.0 | no: test pipeline only |
+| OpenBao | MPL-2.0 | yes | only into files that stay MPL-2.0 | yes: unmodified, as a separate program |
 | Terraform core 1.6 and later | BUSL 1.1 | avoid; never put it in an agent's context when writing our code | no | no |
 | Terraform Enterprise | closed, no public source | public docs only | no | no |
 | `registry.terraform.io` | terms forbid scraping | no bulk download | no | no |
