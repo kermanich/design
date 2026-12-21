@@ -117,7 +117,7 @@ spec:
 | Google | Hyperdisk Balanced; High Availability variant | `machine`; `zone` | none | minutes |
 | Azure | Premium SSD v2; Premium [ZRS](https://learn.microsoft.com/en-us/azure/virtual-machines/disks-redundancy) | `machine`; `zone` | none | minutes |
 
-`shared` is NFS-Ganesha (LGPL-3.0, [active](https://github.com/nfs-ganesha/nfs-ganesha/releases)) on a `replicated` volume on own hardware, and EFS, Filestore or Azure Files in clouds.
+`shared` is an NFSv4.1 server that you run yourself (decided 2026-12-21), and EFS, Filestore or Azure Files in clouds. kermanich does not operate the server: the volume names it with `nfs: {server, path}`, and deleting the volume never touches it. The export needs `all_squash` with `anonuid` and `anongid`, because Linux cannot map user IDs on NFS and each copy has its own. Images that `chown` their folder at start therefore fail on such volumes, and the plan says so. NFS-Ganesha (LGPL-3.0) on a `replicated` volume stays an option for later.
 
 Idle footprint: `dev` and `local` none; `replicated` as above; a shared volume about 100–200 MiB *(estimate)*.
 
@@ -292,4 +292,4 @@ I found no independent post-mortem of DRBD 9. Its record rests on the vendor, it
 2. **Require Linux 7.5 for `replicated`?** Recommended: no. Ship the module for 6.12 and later, and drop it once the long-term distributions ship 7.5.
 3. **`restoreWindow` does not fit.** The README means "any moment", but volumes restore only to snapshots. Recommended: add a promise `restorePoints` (interval and age).
 4. **Add `reboot` to `survives`?** A `local` disk survives a reboot but not the loss of the machine, and `process` undersells that. Recommended: yes, between `process` and `machine`. A cloud machine's own disks would still be marked as lost on stop and start.
-5. **Should `shared` be in the first release?** Recommended: cloud versions and `dev` only. The self-hosted one follows once `replicated` has passed its gate.
+5. **Should `shared` be in the first release?** Decided 2026-12-21: yes, on an NFS server that you run, and on the clouds' file services. A server operated by kermanich follows once `replicated` has passed its gate.
