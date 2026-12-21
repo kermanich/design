@@ -273,7 +273,7 @@ Kubernetes gave the industry portable words for compute and networking: Pod, Ser
 - **Production without a cloud is required**, so `Postgres`, `Bucket`, `Stream`, `Volume`, `Route`, `Secret` and `Registry` need self-hosted versions that are fit for production, with failover, backup, restore and upgrade. We run proven open-source engines and write the operations around them, not the engines.
 - Every class is marked `dev` or `production`, so a plan always shows when something is running without safety.
 - **Going back to an older program keeps the current secrets**, because the old ones may already be revoked.
-- **The cost is real.** Three machines need an estimated 15 to 28 GiB of memory each before any program runs, most of it for Ceph. The table is in [`base-resources/README.md`](base-resources/README.md).
+- **The cost is real.** Three machines need an estimated 15 to 28 GiB of memory each before any program runs, most of it for Ceph. That is why Ceph is left out for now (section 12); until something replaces it, own hardware has no replicated volumes and no production `Bucket`. The table is in [`base-resources/README.md`](base-resources/README.md).
 - Complete cloud types still come first. Shipping only portable types is the mistake Crossplane made.
 
 ### Kubernetes compatibility
@@ -289,7 +289,7 @@ Kubernetes gave the industry portable words for compute and networking: Pod, Ser
 - A standalone agent for Linux 6.12 or newer. It does not depend on keylos.
 - All Rust. Existing Rust libraries where a mistake means a container escape: youki to start containers, Firecracker for microVMs.
 - Networking is ours, starting on nftables, with our own eBPF datapath later (C in the kernel).
-- Cloud disks come from the cloud engines. Other storage gets native plugins by protocol: NFS, iSCSI, NVMe over Fabrics, Ceph.
+- Cloud disks come from the cloud engines. Other storage gets native plugins by protocol. **Decided on 2026-12-21:** NFS and AWS disks come first, and we do not run Ceph for now. iSCSI and NVMe over Fabrics follow when somebody needs them.
 - Expected saving is modest: an estimated 0.4–0.85 GiB per node at 110 pods. The stronger reasons are security, typed contracts and edge use.
 
 ## 13. System design
@@ -404,7 +404,7 @@ Not tested at all: **all 19 base resource designs (v3)** apart from that, nodes,
 **Made on 2026-12-19:** production must work without a cloud. No `Pool` and no application queue in the core. Programs and data stay in their own plane. **(v4)** OpenBao stores secrets and signs certificates, instead of a store and signers of our own.
 
 **Still open, with a recommendation each:**
-1. **Seven decisions from the base resource designs**, among them Ceph as the engine for `Bucket`, one or two storage engines, and the protocol for `Queue`. They are listed at the end of [`base-resources/README.md`](base-resources/README.md#decisions-for-the-owner).
+1. **The open decisions from the base resource designs**, among them the protocol for `Queue`. Ceph is decided: not for now. They are listed at the end of [`base-resources/README.md`](base-resources/README.md#decisions-for-the-owner).
 2. **State exchange above 20 installations:** own Git server, or object storage with conditional writes? Recommended: Git first behind a narrow interface, then decide with measurements.
 3. **Who reviews the list of types that hold data?** It decides when a signature is asked for, so it needs a named owner.
 4. **A vanished database stops and asks instead of being recreated.** This differs from Kubernetes and Terraform. Recommended: keep it for types that hold data. The designs of `Postgres`, `Volume` and `Bucket` already assume it.

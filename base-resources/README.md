@@ -144,12 +144,12 @@ Memory on each of three machines before any program of yours runs, two disks eac
 So a small site needs machines with 32 GiB at the very least, better 64 GiB, and **Ceph is most of it**.
 
 ## Decisions for the owner
-The designs ask 93 questions, each with a recommendation. Most can be accepted as written. These eight change the shape of the system; number 5 is decided. Decisions 1, 2, 3 and 6 each concern one [add-on](../IDEA.md), not the core, so they can wait and can be changed later:
+The designs ask 93 questions, each with a recommendation. Most can be accepted as written. These eight change the shape of the system; numbers 1, 2 and 5 are decided. Decisions 1, 2, 3 and 6 each concern one [add-on](../IDEA.md), not the core, so they can wait and can be changed later:
 
 | # | Question | Recommendation |
 |---|---|---|
-| 1 | Is Ceph acceptable as the only production engine for `Bucket`? | Yes for now. Keep RustFS as a visible preview: it is Rust, Apache-2.0 and a fraction of the size, but version 1.0 is three months old and still fixes bugs that lose or corrupt data |
-| 2 | A second storage engine (DRBD) for `Volume`, as its design proposes? | **No, against both designs.** If we must run Ceph anyway, let it serve replicated volumes too. Each of DRBD's last four releases fixed silent divergence or lost writes, and it needs an extra kernel module. The price: backups then need a second Ceph or another site, which `Bucket` asks for anyway |
+| 1 | Is Ceph acceptable as the only production engine for `Bucket`? | **Decided on 2026-12-21: no Ceph for now.** Production buckets are S3 on AWS; own hardware has none yet. The recommendation had been yes, with RustFS as a visible preview: it is Rust, Apache-2.0 and a fraction of the size, but version 1.0 is three months old and still fixes bugs that lose or corrupt data |
+| 2 | A second storage engine (DRBD) for `Volume`, as its design proposes? | **Decided on 2026-12-21: neither for now.** Network storage begins with NFS and AWS disks. The recommendation had been to let Ceph serve replicated volumes too, if we must run it anyway. Each of DRBD's last four releases fixed silent divergence or lost writes, and it needs an extra kernel module. The price: backups then need a second Ceph or another site, which `Bucket` asks for anyway |
 | 3 | `Queue`: AMQP 1.0 on RabbitMQ, or Kafka's queue mode? | AMQP 1.0, built last. Look at Kafka again when its C client leaves preview and it can retry with a delay |
 | 4 | Network closed by default, with `uses` as the permission? | Yes. Imported systems start in report mode |
 | 5 | Write our own secret store and identity signers instead of OpenBao and SPIRE? | **Decided on 2026-12-19: OpenBao** stores secrets and signs certificates and tokens, unmodified and outside the cluster. Ours is only the courier. SPIRE is not used |

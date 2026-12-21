@@ -102,6 +102,8 @@ spec:
 
 *(a) Share of the latest non-merge commits, up to 500, on 2026-12-19.*
 
+> **Decided since (2026-12-21): no Ceph for now**, because of its memory. Production buckets are S3 on AWS. On own hardware there is no production `Bucket` yet. What follows is the earlier decision and its reasons.
+
 **Decision: Ceph RGW for production, Versity Gateway for `dev`, RustFS as a preview behind the same interface.** Ceph is the only candidate with the whole contract, several companies behind it and years of use by others. **It costs** 14 to 22 GiB of memory per machine and a large controller. `Volume` decided not to run Ceph; this would be the one place where we do.
 
 **What would change my mind**

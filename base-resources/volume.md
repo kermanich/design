@@ -2,7 +2,7 @@
 
 Status: design, 2026-12-19. Nothing here was tested. Numbers marked *(estimate)* are ours.
 
-> **Decided since (2026-12-19): no DRBD.** `Bucket` needs Ceph anyway, so the class `replicated` uses Ceph block devices, installed by the `bucket` add-on. Where this document explains DRBD, read it as the reasons and rules we compared. The rules for cut-off, encryption and growing stay valid.
+> **Decided since: no DRBD (2026-12-19) and no Ceph for now (2026-12-21).** NFS and AWS disks come first. The class `replicated` is not built, so on own hardware a volume does not survive the loss of its machine, unless it lives on an NFS server that does. `shared` begins with an NFS server that you already run. The table of promises below still shows the earlier plan. Where this document explains DRBD, read it as the reasons and rules we compared. The rules for cut-off, encryption and growing stay valid.
 
 ## 1. What it is
 
