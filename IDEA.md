@@ -1,6 +1,6 @@
 # kermanich: the idea
 
-**Status:** version 4, 2026-12-19. Version 2 corrected the idea after a throwaway prototype; version 3 added production without a cloud, base resources, and the storage and scale design; version 4 uses OpenBao for secrets and signing. [`LESSONS.md`](LESSONS.md) says what was tested and what was not, [`research/`](research/) holds the sourced evidence, and [`base-resources/`](base-resources/) designs each base resource. Points marked **(v2)**, **(v3)** and **(v4)** are newer than the first agreement. Component specs come next.
+**Status:** version 5, 2026-12-20. Version 2 corrected the idea after a throwaway prototype; version 3 added production without a cloud, base resources, and the storage and scale design; version 4 uses OpenBao for secrets and signing. [`LESSONS.md`](LESSONS.md) says what was tested and what was not, [`research/`](research/) holds the sourced evidence, and [`base-resources/`](base-resources/) designs each base resource. Version 5 puts cloud classes before production without a cloud, and says what can be replaced and what cannot. Points marked **(v2)** to **(v5)** are newer than the first agreement. Component specs come next.
 
 ## 1. What it is
 
@@ -247,6 +247,18 @@ targets/prod-us/target.yaml  installation us-prod, namespace /shop, shop pinned 
 
 **The test of the design:** build AWS and self-hosted `Postgres` as the first two. If either needs a private door into the core, the interface is wrong.
 
+### One built-in, or replaceable (v5)
+**Plumbing exists once and is not pluggable.** Encryption between machines, the node network, names, the way in from outside, rollouts, GitOps and policy are one built-in system, tested together. There is no choice of service meshes, network plugins or ingress controllers. Each choice of that kind multiplies what has to be tested.
+
+| What | How it can be changed |
+|---|---|
+| Network, encryption, names, ingress, rollout, GitOps, policy | not at all: settings, but one implementation |
+| Databases, volumes, buckets, queues, clouds, DNS services, certificate authorities | add-ons behind one contract, chosen by class |
+| Metrics, logs, traces, login, image scanning | standard protocols outwards: OpenTelemetry, Prometheus, OpenID Connect, OCI |
+| A team's own abstractions | own types, as packages |
+
+What this costs: somebody who needs a feature of one particular mesh cannot have it. We accept that.
+
 ## 11. Base resources and Kubernetes compatibility
 
 ### Base resources (v3)
@@ -360,8 +372,9 @@ Drift is found within 5 minutes where events exist, and within 24 hours always. 
 3. **Postgres end to end** on Aurora, RDS and Cloud SQL, through day 1, 2 and 3, with a rollout and a region failover across two installations. Gate: how often the plan matched what happened.
 4. **Conversion pilot: 50 AWS resources** checked against the original provider. It decides whether to convert the rest. **(v2)** Extraction with Haiku is cheap, a few dollars per pass over all AWS resources. The unknown cost is hand-written hooks and creating real resources to verify them.
 5. **Nodes.** Measure a prototype against kubelet, containerd and Cilium first. **(v3)** `Node` and the network between nodes need their own designs before that, because most base resources depend on them. Then the base resources that need only nodes: `Secret`, `Identity`, `Pod`, `Config`, `Service`, `Job`, `Volume`, `Domain`, `Route`, `NetworkPolicy`, `StatefulService`, `NodeService`.
-6. **(v3) Production without a cloud, as add-ons.** The `external` classes come first. Then self-hosted `Bucket`, because every backup needs it. Then `Registry`, `Postgres`, `Telemetry`, `Cache` and `Stream`, and `Queue` last. Gate: lose any machine, and restore everything from backup onto empty hardware, with no cloud account involved. `Cache` and `Queue` are exempt: they start empty.
-7. **Many cells, then the remaining clouds.**
+6. **(v5) The whole way in production on AWS.** Backup and restore of the control plane, protected members, limits and upgrades first. Then the AWS classes of `Postgres` (RDS), `Domain` (Route 53), `Route` (network load balancer), `Volume` (EBS) and `Bucket` (S3), and groups of machines. Gate: a real platform runs there, survives the loss of a machine and of a zone, and rises again from a backup.
+7. **(v3) Production without a cloud, as add-ons.** **(v5)** Moved behind AWS. The `external` classes come first. Then self-hosted `Bucket`, because every backup needs it. Then `Registry`, `Postgres`, `Telemetry`, `Cache` and `Stream`, and `Queue` last. Gate: lose any machine, and restore everything from backup onto empty hardware, with no cloud account involved. `Cache` and `Queue` are exempt: they start empty.
+8. **Many cells, then the remaining clouds.**
 
 ## 16. Licence
 
