@@ -2,7 +2,7 @@
 
 Status: design, 2026-12-19. Nothing here was tested. Numbers marked *(estimate)* are ours.
 
-> **Decided since: no DRBD (2026-12-19) and no Ceph for now (2026-12-21).** NFS and AWS disks come first. The class `replicated` is not built, so on own hardware a volume does not survive the loss of its machine, unless it lives on an NFS server that does. `shared` begins with an NFS server that you already run. The table of promises below still shows the earlier plan. Where this document explains DRBD, read it as the reasons and rules we compared. The rules for cut-off, encryption and growing stay valid.
+> **Decided since: no DRBD (2026-12-19), and Ceph after NFS and AWS disks (2026-12-21).** The class `ceph` puts a volume on a [Ceph cluster that you already run](https://github.com/kermanich/core/blob/main/spec10-ceph.md), and it survives the loss of its machine. kermanich does not install Ceph yet, and the class `replicated` is not built. `shared` begins with an NFS server that you already run. The table of promises below still shows the earlier plan. Where this document explains DRBD, read it as the reasons and rules we compared. The rules for cut-off, encryption and growing stay valid.
 
 ## 1. What it is
 
@@ -148,7 +148,7 @@ Kubernetes detaches by force after 6 minutes if a node looks unhealthy ([`attach
 | Storage | What stops the old writer |
 |---|---|
 | `replicated` | quorum: without a second machine, no write completes |
-| `ceph` | the [blocklist](https://docs.ceph.com/en/latest/rbd/rbd-exclusive-locks/) on every storage daemon. It expires after an hour by default; we keep it until the old machine has rebooted |
+| `ceph` | the [blocklist](https://docs.ceph.com/en/latest/rbd/rbd-exclusive-locks/) on every storage daemon. It expires after an hour by default; we write five years, for exactly that client |
 | `array` | NVMe or SCSI persistent reservation: evict the old key, abort its writes |
 | AWS | force-stop the instance and wait for `stopped`, then detach. Multi-AZ: the failover call, which AWS never makes by itself |
 | Google | [force-attach](https://docs.cloud.google.com/compute/docs/disks/repd-failover) blocks the old machine's writes (two-zone disks); otherwise stop it |
